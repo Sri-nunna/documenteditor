@@ -1,0 +1,379 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.toolbarCenter {
+  flex-shrink: 0;
+}
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.backBtn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  width: 30px; height: 30px;
+  color: var(--text-2);
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.backBtn:hover { background: var(--bg-3); color: var(--text); }
+
+.docIconSmall { font-size: 18px; flex-shrink: 0; }
+
+.titleInput {
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background var(--transition);
+}
+.titleInput:hover { background: var(--bg-3); }
+.titleInput:focus { background: var(--bg-3); }
+.titleInput::placeholder { color: var(--text-3); }
+
+.savedStatus {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  transition: color var(--transition);
+}
+.savedOk      { color: var(--green); }
+.savedPending { color: var(--warn); animation: pulse 1.5s infinite; }
+
+/* Active users */
+.activeUsers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.userDot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  margin-left: -6px;
+  cursor: default;
+  transition: transform var(--transition);
+}
+.userDot:first-child { margin-left: 0; }
+.userDot:hover { transform: translateY(-2px) scale(1.1); z-index: 1; }
+.viewingLabel {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.shareBtn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-xs);
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background var(--transition), transform 0.15s;
+}
+.shareBtn:hover { background: #4a7ae0; transform: translateY(-1px); }
+
+.actionBtn {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-xs);
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.actionBtn:hover {
+  border-color: var(--border-2);
+  background: var(--bg-4);
+}
+
+/* ── Typing indicator ── */
+.typingBar {
+  padding: 5px 40px;
+  font-size: 12px;
+  color: var(--text-3);
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+  animation: fadeIn 0.2s ease;
+}
+.typingText { color: var(--text-3); }
+
+/* ── Editor area ── */
+.editorWrap {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg);
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.page_sheet {
+  width: 100%;
+  max-width: 760px;
+  min-height: 100%;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 48px 56px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.3);
+}
+
+.editor {
+  width: 100%;
+  min-height: 600px;
+  background: none;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text);
+  caret-color: var(--accent);
+}
+.editor::placeholder {
+  color: var(--text-3);
+  font-style: italic;
+}
+
+/* ── Status bar ── */
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 7px 24px;
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+/* ── Loading ── */
+.loadingWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+  color: var(--text-2);
+  font-size: 13px;
+  background: var(--bg);
+}
+
+/* ── Share Modal ── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+  animation: fadeIn 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.modalHeader h3 { font-size: 16px; font-weight: 600; }
+.modalClose {
+  background: none;
+  border: none;
+  color: var(--text-2);
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: all var(--transition);
+}
+.modalClose:hover { background: var(--bg-3); color: var(--text); }
+
+.shareForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.shareInput {
+  flex: 1;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 9px 12px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.shareInput:focus { border-color: var(--accent); }
+.shareInput::placeholder { color: var(--text-3); }
+.shareSelect {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 9px 10px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.shareAddBtn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-xs);
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background var(--transition);
+  white-space: nowrap;
+}
+.shareAddBtn:hover:not(:disabled) { background: #4a7ae0; }
+.shareAddBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.collabList { display: flex; flex-direction: column; gap: 8px; }
+.collabListTitle {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+.collabRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-3);
+  border-radius: var(--radius-xs);
+}
+.collabAvatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+.collabInfo { flex: 1; overflow: hidden; }
+.collabName  { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.collabEmail { font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.collabRole  { font-size: 11px; color: var(--text-2); background: var(--bg-4); padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+.removeCollab {
+  background: none;
+  border: none;
+  color: var(--text-3);
+  font-size: 11px;
+  padding: 3px 5px;
+  border-radius: 3px;
+  transition: all var(--transition);
+}
+.removeCollab:hover { background: var(--red-soft); color: var(--red); }
+
+@media (max-width: 980px) {
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .toolbarCenter {
+    order: 3;
+    width: 100%;
+  }
+
+  .toolbarRight {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .toolbarRight {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .page_sheet {
+    padding: 24px 18px;
+  }
+
+  .editorWrap {
+    padding: 16px 10px;
+  }
+
+  .statusBar {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 8px 12px;
+  }
+}
